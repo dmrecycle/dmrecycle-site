@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&amp;M Recycling — Scrap Metal Collected, Tipperary</title>
+  <meta name="description" content="D&M Recycling — mobile scrap metal collection in Tipperary, Ireland. We come to you, weigh on site, and pay cash same day. Copper, brass, cables, aluminium, lead and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:           #131313;
+      --surface-low:  #171717;
+      --surface:      #1c1c1c;
+      --surface-high: #212121;
+      --surface-top:  #2a2a2a;
+
+      --copper-light: #ffb692;
+      --copper-dark:  #de7337;
+      --copper-grad:  linear-gradient(135deg, #ffb692, #de7337);
+
+      --green:        #7ddc7a;
+      --green-hover:  #5fc95c;
+
+      --text:         #e8d5c4;
+      --text-muted:   #a89080;
+      --text-dim:     #6b5a50;
+
+      --radius-sm:    0.125rem;
+      --radius-chip:  9999px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ───────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(19,19,19,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header__logo img {
+      max-width: 160px;
+      height: auto;
+      display: block;
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .header__phones {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+    }
+
+    .header__phones a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .header__phones a:hover { color: var(--copper-light); }
+
+    .header__phones .label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+    }
+
+    /* ─── BUTTONS ──────────────────────────── */
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: #0d2b0d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-green:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO ─────────────────────────────── */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero__eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      background: var(--copper-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 3rem;
+      line-height: 1.3;
+    }
+
+    .hero__image-wrap {
+      width: 100%;
+      max-height: 350px;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+    }
+
+    .hero__image-wrap img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero__ctas .btn-green {
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+    }
+
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    /* ─── CHIPS ────────────────────────────── */
+    .chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      background: var(--surface-high);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-chip);
+      white-space: nowrap;
+    }
+
+    .chip--copper {
+      color: var(--copper-light);
+      background: rgba(222, 115, 55, 0.15);
+    }
+
+    /* ─── SECTION LAYOUT ───────────────────── */
+    .section {
+      padding: 5rem 2rem;
+    }
+
+    .section--alt {
+      background: var(--surface-low);
+    }
+
+    .section__inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section__label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--copper-light);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .section__desc {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.7;
+    }
+
+    /* ─── SERVICES ─────────────────────────── */
+    .services__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+
+    .services__chips .chip {
+      font-size: 0.9rem;
+      padding: 0.6rem 1.3rem;
+      background: var(--surface);
+    }
+
+    .services__chips .chip--highlight {
+      background: rgba(222, 115, 55, 0.2);
+      color: var(--copper-light);
+    }
+
+    /* ─── HOW IT WORKS ─────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .step {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .step__number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: var(--copper-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .step__desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── WHY CHOOSE US ────────────────────── */
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .reason {
+      background: var(--surface);
+      padding: 2rem 1.75rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .reason__icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 0.15rem;
+    }
+
+    .reason__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .reason__desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── CONTACT ──────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact__phones {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact__phone-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--green);
+      color: #0d2b0d;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .contact__phone-btn:hover {
+      background: var(--green-hover);
+      transform: translateY(-2px);
+    }
+
+    .contact__phone-btn .name {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .contact__phone-btn .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .contact__note {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── FORM ─────────────────────────────── */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form__group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form__label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .form__input,
+    .form__textarea {
+      background: var(--surface-high);
+      border: none;
+      border-bottom: 2px solid var(--surface-top);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+      resize: vertical;
+    }
+
+    .form__input:focus,
+    .form__textarea:focus {
+      border-bottom-color: var(--copper-light);
+    }
+
+    .form__input::placeholder,
+    .form__textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .form__textarea { min-height: 110px; }
+
+    .form__submit { align-self: flex-start; }
+
+    /* ─── FOOTER ───────────────────────────── */
+    .footer {
+      background: var(--surface-low);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer__inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .footer__name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: var(--copper-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer__location {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer__phones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .footer__phones a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer__phones a:hover { color: var(--copper-light); }
+
+    .footer__divider {
+      height: 1px;
+      background: var(--surface-high);
+      margin: 1.5rem 0;
+    }
+
+    .footer__credit {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── RESPONSIVE ───────────────────────── */
+    @media (max-width: 700px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header {
+        padding: 0.85rem 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .header__phones { display: none; }
+
+      .hero {
+        padding: 3rem 1.25rem 3rem;
+      }
+
+      .section {
+        padding: 3.5rem 1.25rem;
+      }
+
+      .steps { grid-template-columns: 1fr; }
+      .reasons { grid-template-columns: 1fr; }
+
+      .hero__ctas .btn-green {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a class="header__logo" href="#hero" aria-label="D&amp;M Recycling home">
+      <img src="logo-transparent.png" alt="D&amp;M Recycling logo" width="160">
+    </a>
+    <div class="header__right">
+      <div class="header__phones">
+        <a href="tel:+353871527051"><span class="label">Darren</span>087 152 7051</a>
+      </div>
+      <a href="tel:+353871527051" class="btn-green">Call Now</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="hero">
+      <p class="hero__eyebrow">Mobile Scrap Metal Collection &mdash; Tipperary, Ireland</p>
+      <h1 class="hero__heading">D&amp;M Recycling</h1>
+      <p class="hero__subtitle">We Buy Your Scrap Metal &mdash; Top Prices Paid</p>
+
+      <div class="hero__image-wrap">
+        <img src="copper-hero.png" alt="Cleaned copper pipework ready for collection" loading="eager">
+      </div>
+
+      <div class="hero__ctas">
+        <a href="tel:+353871527051" class="btn-green">Call Darren &mdash; 087 152 7051</a>
+      </div>
+
+      <div class="hero__chips">
+        <span class="chip">Cash Same Day</span>
+        <span class="chip">Weighed On Site</span>
+        <span class="chip">We Come To You</span>
+        <span class="chip">No Job Too Small</span>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section--alt" id="services">
+      <div class="section__inner">
+        <p class="section__label">What We Buy</p>
+        <h2 class="section__title">We Collect All Scrap Metal</h2>
+        <p class="section__desc">From a single bag of copper pipe to a full site clearance &mdash; we collect, weigh, and pay. Based in Tipperary, covering the surrounding counties.</p>
+
+        <div class="services__chips">
+          <span class="chip chip--highlight">Copper</span>
+          <span class="chip chip--highlight">Brass</span>
+          <span class="chip chip--highlight">Cables &amp; Wire</span>
+          <span class="chip chip--highlight">Aluminium</span>
+          <span class="chip chip--highlight">Lead</span>
+          <span class="chip">Stainless Steel</span>
+          <span class="chip">Cast Iron</span>
+          <span class="chip">Electric Motors</span>
+          <span class="chip">Mixed Metals</span>
+          <span class="chip">Old Radiators</span>
+          <span class="chip">Plumbing Fittings</span>
+          <span class="chip">Steel</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="section__inner">
+        <p class="section__label">The Process</p>
+        <h2 class="section__title">How It Works</h2>
+        <p class="section__desc">Simple, transparent, and fast. No trips to the yard. No waiting around. We come to you.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step__number">01</div>
+            <h3 class="step__title">We Collect</h3>
+            <p class="step__desc">Call Darren or Martin and we come directly to your site, yard, or home at a time that suits you. No minimum load &mdash; we take everything.</p>
+          </div>
+          <div class="step">
+            <div class="step__number">02</div>
+            <h3 class="step__title">We Weigh</h3>
+            <p class="step__desc">We weigh your scrap on our certified calibrated scales right in front of you. Full transparency &mdash; you see the weight and price before agreeing.</p>
+          </div>
+          <div class="step">
+            <div class="step__number">03</div>
+            <h3 class="step__title">We Pay</h3>
+            <p class="step__desc">Cash in hand, same day. No invoices, no delays. You get paid on the spot the moment we agree the price. It really is that simple.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section section--alt" id="why-us">
+      <div class="section__inner">
+        <p class="section__label">Why D&amp;M</p>
+        <h2 class="section__title">Why Choose Us</h2>
+        <p class="section__desc">We built this business around one idea &mdash; make it as easy as possible to sell your scrap and get a fair price.</p>
+
+        <div class="reasons">
+          <div class="reason">
+            <span class="reason__icon">🚚</span>
+            <div>
+              <h3 class="reason__title">Onsite Collection</h3>
+              <p class="reason__desc">We come to you &mdash; your site, yard, or home. No need to load a van and drive anywhere. We do the heavy lifting.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <span class="reason__icon">💵</span>
+            <div>
+              <h3 class="reason__title">Instant Cash Payment</h3>
+              <p class="reason__desc">Cash in hand the moment we agree on the weight and price. No cheques, no transfers, no waiting. Same day, every time.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <span class="reason__icon">⚖️</span>
+            <div>
+              <h3 class="reason__title">Weighed In Front of You</h3>
+              <p class="reason__desc">Our calibrated scales come with us. You see the reading yourself. No guesswork, no surprises &mdash; full transparency on every job.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <span class="reason__icon">🔩</span>
+            <div>
+              <h3 class="reason__title">No Job Too Small</h3>
+              <p class="reason__desc">A single bag of copper offcuts or a full site clearance &mdash; we treat every job the same. If it&rsquo;s worth collecting, we&rsquo;ll come for it.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <span class="reason__icon">📍</span>
+            <div>
+              <h3 class="reason__title">Serving Tipperary</h3>
+              <p class="reason__desc">Local, owner-operated, and proud of it. We know the area, we know the trade, and we&rsquo;re available when you need us.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <span class="reason__icon">🤝</span>
+            <div>
+              <h3 class="reason__title">Personal Service</h3>
+              <p class="reason__desc">You deal directly with Darren and Martin &mdash; the owners. No call centres, no middlemen. A real conversation every time you call.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section__inner">
+        <p class="section__label">Get In Touch</p>
+        <h2 class="section__title">Contact Us</h2>
+        <p class="section__desc">Ready to arrange a collection? Call us directly or send a message and we&rsquo;ll get back to you quickly.</p>
+
+        <div class="contact-grid">
+          <div>
+            <div class="contact__phones">
+              <a href="tel:+353871527051" class="contact__phone-btn">
+                <span class="name">Call Darren</span>
+                <span class="number">087 152 7051</span>
+              </a>
+            </div>
+            <p class="contact__note">
+              Available Monday to Saturday. We typically respond to messages within a few hours. For urgent collections, calling is always fastest.
+            </p>
+          </div>
+
+          <form class="form" name="contact" onsubmit="return false;">
+            <div class="form__group">
+              <label for="contact-name" class="form__label">Your Name</label>
+              <input id="contact-name" type="text" name="name" class="form__input" placeholder="e.g. John Murphy" autocomplete="name">
+            </div>
+            <div class="form__group">
+              <label for="contact-phone" class="form__label">Phone Number</label>
+              <input id="contact-phone" type="tel" name="phone" class="form__input" placeholder="e.g. 087 123 4567" autocomplete="tel">
+            </div>
+            <div class="form__group">
+              <label for="contact-message" class="form__label">What Have You Got?</label>
+              <textarea id="contact-message" name="message" class="form__textarea" placeholder="e.g. 20kg of copper pipe, brass fittings, old cables..."></textarea>
+            </div>
+            <a href="tel:+353871527051" class="btn-green form__submit">Or Call Darren Directly</a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__name">D&amp;M Recycling</p>
+      <p class="footer__location">Tipperary, Ireland &mdash; Mobile Scrap Metal Collection</p>
+
+      <div class="footer__phones">
+        <a href="tel:+353871527051">Darren: 087 152 7051</a>
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <p class="footer__credit">Prepared by Kieran &mdash; &copy; 2026 D&amp;M Recycling</p>
+    </div>
+  </footer>
+
+</body>
+</html>

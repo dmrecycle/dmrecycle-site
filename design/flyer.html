@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&M Recycling — A5 Flyer (Print Ready)</title>
+  <!-- D&M Recycling — Irish scrap metal collection, serving all areas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark:    #0D0D0D;
+      --bg-mid:     #161616;
+      --bg-deep:    #080808;
+      --gold:       #C8922A;
+      --gold-light: #E8B84B;
+      --gold-pale:  #F5D98A;
+      --gold-dark:  #A0701A;
+      --green:      #22C55E;
+      --green-mid:  #16A34A;
+      --green-deep: #15803D;
+      --white:      #FFFFFF;
+      --grey-mid:   #CCCCCC;
+      --grey-dim:   #888888;
+      --grey-dark:  #777777;
+    }
+
+    body {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    @media print {
+      body {
+        background: transparent;
+        padding: 0;
+        display: block;
+      }
+      .flyer {
+        box-shadow: none !important;
+      }
+      @page {
+        size: 148mm 210mm;
+        margin: 0;
+      }
+    }
+
+    /* ================================================
+       FLYER CONTAINER
+    ================================================ */
+    .flyer {
+      width: 148mm;
+      height: 210mm;
+      background: var(--bg-dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.95),
+        0 0 0 1px rgba(200,146,42,0.2),
+        inset 0 0 0 0.5mm rgba(200,146,42,0.1);
+    }
+
+    /* Subtle diagonal crosshatch texture */
+    .flyer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 4px,
+          rgba(255,255,255,0.012) 4px,
+          rgba(255,255,255,0.012) 5px
+        );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ================================================
+       HEADER
+    ================================================ */
+    .header {
+      flex: 0 0 auto;
+      padding: 6mm 7mm 4.5mm;
+      background: linear-gradient(155deg, #1c1c1c 0%, #0D0D0D 55%, #0a0a0a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top gold accent bar */
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1mm;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold-pale), var(--gold-light), var(--gold), var(--gold-dark));
+    }
+
+    /* Corner triangle accent */
+    .header-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 26mm 26mm 0;
+      border-color: transparent rgba(200,146,42,0.09) transparent transparent;
+    }
+
+    .header-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 2.9mm;
+      color: var(--gold);
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+      opacity: 0.85;
+    }
+
+    .brand-dm {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26mm;
+      line-height: 0.87;
+      color: transparent;
+      background: linear-gradient(135deg,
+        var(--gold-dark) 0%,
+        var(--gold) 20%,
+        var(--gold-light) 45%,
+        var(--gold-pale) 58%,
+        var(--gold-light) 70%,
+        var(--gold) 85%,
+        var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .brand-recycling {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 7mm;
+      color: var(--white);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      margin-top: 0.5mm;
+    }
+
+    .header-rule {
+      height: 0.4mm;
+      background: linear-gradient(90deg,
+        transparent,
+        var(--gold-dark) 10%,
+        var(--gold) 30%,
+        var(--gold-light) 50%,
+        var(--gold) 70%,
+        var(--gold-dark) 90%,
+        transparent);
+      margin-top: 3.5mm;
+    }
+
+    /* ================================================
+       TAGLINE BAND
+    ================================================ */
+    .tagline-band {
+      flex: 0 0 auto;
+      background: linear-gradient(90deg,
+        var(--gold-dark) 0%,
+        var(--gold) 15%,
+        var(--gold-light) 50%,
+        var(--gold) 85%,
+        var(--gold-dark) 100%);
+      padding: 3mm 7mm;
+      position: relative;
+    }
+
+    /* Left diagonal cut */
+    .tagline-band::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 3mm;
+      background: var(--bg-dark);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+
+    /* Right diagonal cut */
+    .tagline-band::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 3mm;
+      background: var(--bg-dark);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    .tagline-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 5.3mm;
+      color: var(--bg-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    /* ================================================
+       METALS ACCEPTED
+    ================================================ */
+    .metals-section {
+      flex: 0 0 auto;
+      padding: 3mm 7mm;
+      background: rgba(255,255,255,0.015);
+      border-bottom: 0.3mm solid rgba(200,146,42,0.2);
+    }
+
+    .metals-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 2.7mm;
+      color: var(--grey-dim);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.8mm;
+    }
+
+    .metals-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+    }
+
+    .metal-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 3mm;
+      color: var(--gold);
+      border: 0.3mm solid rgba(200,146,42,0.35);
+      padding: 0.8mm 2.5mm;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      background: rgba(200,146,42,0.06);
+    }
+
+    /* ================================================
+       SERVICES
+    ================================================ */
+    .services {
+      flex: 1 1 auto;
+      padding: 3.5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
+      padding: 3mm 4mm;
+      border-left: 1.5mm solid var(--gold);
+      background: linear-gradient(90deg, rgba(200,146,42,0.07), rgba(200,146,42,0.02) 50%, transparent);
+    }
+
+    .service-item.highlight {
+      border-left-color: var(--green);
+      background: linear-gradient(90deg, rgba(34,197,94,0.12), rgba(34,197,94,0.03) 50%, transparent);
+    }
+
+    .service-bullet {
+      width: 4mm;
+      height: 4mm;
+      flex-shrink: 0;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    .service-item.highlight .service-bullet {
+      background: var(--green);
+    }
+
+    .service-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 5.3mm;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+
+    .service-item.highlight .service-text {
+      color: var(--green);
+    }
+
+    /* ================================================
+       DIAMOND DIVIDER
+    ================================================ */
+    .diamond-divider {
+      flex: 0 0 auto;
+      padding: 1.5mm 7mm;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+    }
+
+    .div-line {
+      flex: 1;
+      height: 0.3mm;
+      background: rgba(200,146,42,0.3);
+    }
+
+    .div-diamond {
+      width: 2.5mm;
+      height: 2.5mm;
+      flex-shrink: 0;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* ================================================
+       PHONE SECTION
+    ================================================ */
+    .phone-section {
+      flex: 0 0 auto;
+      padding: 3.5mm 7mm 4mm;
+      background: linear-gradient(155deg, #161616, #111);
+      position: relative;
+    }
+
+    /* Subtle left and right gold borders */
+    .phone-section::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 7mm; right: 7mm;
+      height: 0.3mm;
+      background: rgba(200,146,42,0.25);
+    }
+
+    .phone-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 2.8mm;
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 2.5mm;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.3mm 1fr;
+      gap: 0 2mm;
+      align-items: center;
+    }
+
+    .phone-sep {
+      background: rgba(200,146,42,0.3);
+      height: 13mm;
+      align-self: center;
+    }
+
+    .phone-card {
+      text-align: center;
+    }
+
+    .phone-person {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 3mm;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 0.5mm;
+    }
+
+    .phone-number {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 9mm;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    /* ================================================
+       CTA BAR
+    ================================================ */
+    .cta-bar {
+      flex: 0 0 auto;
+      background: linear-gradient(90deg,
+        var(--green-deep) 0%,
+        var(--green-mid) 25%,
+        var(--green) 50%,
+        var(--green-mid) 75%,
+        var(--green-deep) 100%);
+      padding: 3.5mm 7mm;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal shine streak */
+    .cta-bar::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 20%;
+      width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: skewX(-25deg);
+    }
+
+    .cta-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 5.3mm;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      position: relative;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    .footer {
+      flex: 0 0 auto;
+      background: var(--bg-deep);
+      padding: 2.5mm 7mm;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500;
+      font-size: 2.9mm;
+      color: var(--grey-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flyer">
+
+    <!-- HEADER: Business Name -->
+    <div class="header">
+      <div class="header-corner"></div>
+      <div class="header-eyebrow">Scrap Metal Collection &middot; Ireland</div>
+      <div class="brand-dm">D&amp;M</div>
+      <div class="brand-recycling">Recycling</div>
+      <div class="header-rule"></div>
+    </div>
+
+    <!-- TAGLINE BAND -->
+    <div class="tagline-band">
+      <div class="tagline-text">Buying Copper, Brass, Cables &amp; More!</div>
+    </div>
+
+    <!-- METALS ACCEPTED -->
+    <div class="metals-section">
+      <div class="metals-label">We Accept:</div>
+      <div class="metals-tags">
+        <span class="metal-tag">Copper</span>
+        <span class="metal-tag">Brass</span>
+        <span class="metal-tag">Cables</span>
+        <span class="metal-tag">Aluminium</span>
+        <span class="metal-tag">Lead</span>
+        <span class="metal-tag">Stainless Steel</span>
+        <span class="metal-tag">Cast Iron</span>
+        <span class="metal-tag">Car Batteries</span>
+      </div>
+    </div>
+
+    <!-- KEY SELLING POINTS -->
+    <div class="services">
+      <div class="service-item">
+        <div class="service-bullet"></div>
+        <div class="service-text">Onsite Collections — We Come To You</div>
+      </div>
+      <div class="service-item">
+        <div class="service-bullet"></div>
+        <div class="service-text">Weighed &amp; Paid On The Spot</div>
+      </div>
+      <div class="service-item highlight">
+        <div class="service-bullet"></div>
+        <div class="service-text">Top Prices — Cash Payment</div>
+      </div>
+      <div class="service-item">
+        <div class="service-bullet"></div>
+        <div class="service-text">Fast &amp; Reliable Service</div>
+      </div>
+    </div>
+
+    <!-- DIAMOND DIVIDER -->
+    <div class="diamond-divider">
+      <div class="div-line"></div>
+      <div class="div-diamond"></div>
+      <div class="div-line"></div>
+      <div class="div-diamond"></div>
+      <div class="div-line"></div>
+      <div class="div-diamond"></div>
+      <div class="div-line"></div>
+    </div>
+
+    <!-- PHONE NUMBERS -->
+    <div class="phone-section">
+      <div class="phone-label">Call Us Today</div>
+      <div class="phone-grid">
+        <div class="phone-card">
+          <span class="phone-person">Darren</span>
+          <span class="phone-number">087 152 7051</span>
+        </div>
+        <div class="phone-sep"></div>
+        <div class="phone-card">
+          <span class="phone-person">Martin</span>
+          <span class="phone-number">085 142 7445</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-bar">
+      <div class="cta-text">Call Now For A Free Quote &amp; Collection</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-text">Serving All Areas &mdash; No Job Too Big Or Small</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
