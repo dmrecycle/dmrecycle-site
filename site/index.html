@@ -742,7 +742,7 @@
             </p>
           </div>
 
-          <form class="form" name="contact" onsubmit="return false;">
+          <form class="form" id="contact-form" name="contact">
             <div class="form__group">
               <label for="contact-name" class="form__label">Your Name</label>
               <input id="contact-name" type="text" name="name" class="form__input" placeholder="e.g. John Murphy" autocomplete="name">
@@ -755,7 +755,7 @@
               <label for="contact-message" class="form__label">What Have You Got?</label>
               <textarea id="contact-message" name="message" class="form__textarea" placeholder="e.g. 20kg of copper pipe, brass fittings, old cables..."></textarea>
             </div>
-            <a href="tel:+353871527051" class="btn-green form__submit">Contact Us</a>
+            <button type="submit" class="btn-green form__submit" id="form-btn">Send Enquiry</button>
           </form>
         </div>
       </div>
@@ -779,5 +779,37 @@
     </div>
   </footer>
 
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('form-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  const data = {
+    name: document.getElementById('contact-name').value,
+    phone: document.getElementById('contact-phone').value,
+    message: document.getElementById('contact-message').value,
+  };
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (res.ok) {
+      btn.textContent = 'Enquiry Sent \u2713';
+      btn.style.background = '#22C55E';
+      document.getElementById('contact-form').reset();
+    } else {
+      btn.textContent = 'Try Again';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = 'Try Again';
+    btn.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
