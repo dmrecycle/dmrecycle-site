@@ -377,9 +377,11 @@
 
     .contact__phones {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 1rem;
       margin-bottom: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     .contact__phone-btn {
@@ -389,6 +391,8 @@
       justify-content: center;
       gap: 0.2rem;
       padding: 1.25rem 1.5rem;
+      flex: 1;
+      max-width: 280px;
       background: var(--green);
       color: #0d2b0d;
       text-decoration: none;
@@ -579,6 +583,7 @@
     <div class="header__right">
       <div class="header__phones">
         <a href="tel:+353871527051"><span class="label">Darren</span>087 152 7051</a>
+        <a href="tel:+353851096456"><span class="label">Martin</span>085 109 6456</a>
       </div>
       <a href="tel:+353871527051" class="btn-green">Call Now</a>
     </div>
@@ -595,8 +600,9 @@
         <img src="copper-hero.png" alt="Cleaned copper pipework ready for collection" loading="eager">
       </div>
 
-      <div class="hero__ctas">
+      <div class="hero__ctas" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
         <a href="tel:+353871527051" class="btn-green">Call Darren &mdash; 087 152 7051</a>
+        <a href="tel:+353851096456" class="btn-green">Call Martin &mdash; 085 109 6456</a>
       </div>
 
       <div class="hero__chips">
@@ -726,6 +732,10 @@
                 <span class="name">Call Darren</span>
                 <span class="number">087 152 7051</span>
               </a>
+              <a href="tel:+353851096456" class="contact__phone-btn">
+                <span class="name">Call Martin</span>
+                <span class="number">085 109 6456</span>
+              </a>
             </div>
             <p class="contact__note">
               Available Monday to Saturday. We typically respond to messages within a few hours. For urgent collections, calling is always fastest.
@@ -745,7 +755,7 @@
               <label for="contact-message" class="form__label">What Have You Got?</label>
               <textarea id="contact-message" name="message" class="form__textarea" placeholder="e.g. 20kg of copper pipe, brass fittings, old cables..."></textarea>
             </div>
-            <a href="tel:+353871527051" class="btn-green form__submit">Or Call Darren Directly</a>
+            <a href="tel:+353871527051" class="btn-green form__submit">Contact Us</a>
           </form>
         </div>
       </div>
@@ -760,6 +770,7 @@
 
       <div class="footer__phones">
         <a href="tel:+353871527051">Darren: 087 152 7051</a>
+        <a href="tel:+353851096456">Martin: 085 109 6456</a>
       </div>
 
       <div class="footer__divider"></div>
